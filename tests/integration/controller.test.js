@@ -24,6 +24,12 @@ describe('Controller-Service Integration Tests', () => {
         // Then, get the list of todos directly from the service.
         // Assert that the service's todos array has a length of 1.
         // Assert that the text of the first todo in the service matches the input.
+
+        input = "Some text";
+        controller.handleAddTodo("Some text");
+        length = service.todos.length;
+        expect(length).toBe(1);
+        expect(service.todos[0].text).toBe(input);
     });
 
     test('handleRemoveTodo should call service.removeTodo and update the model', () => {
@@ -31,5 +37,10 @@ describe('Controller-Service Integration Tests', () => {
         // Get the ID of the new todo.
         // Call the controller's handleRemoveTodo method with that ID.
         // Assert that the service's todos array is now empty.
+
+        service.addTodo("Some text");
+        id = service.todos[0].id;
+        controller.handleRemoveTodo(id);
+        expect(service.todos.length).toBe(0);
     });
 });
